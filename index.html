@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenCV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://docs.opencv.org/4.x/opencv.js" async onload="onOpenCvReady()"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="bg-gray-950 text-white">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold tracking-tighter">OpenCV<span class="text-cyan-400">Vision</span></h1>
+      <div class="flex gap-8 text-sm">
+        <a href="#accueil" class="hover:text-cyan-400">Accueil</a>
+        <a href="#modules" class="hover:text-cyan-400">Modules</a>
+        <a href="#demo" class="hover:text-cyan-400">Démo Live</a>
+        <a href="#applications" class="hover:text-cyan-400">Applications</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="accueil" class="min-h-screen flex items-center pt-20 bg-gradient-to-br from-gray-950 via-purple-950 to-gray-950">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-6xl font-bold leading-none mb-6">La vision par ordinateur<br>dans ton navigateur</h2>
+        <p class="text-xl text-gray-400 mb-8">OpenCV 4.13.0 • Détection de visages, filtres intelligents, tracking vidéo… tout en temps réel, sans serveur.</p>
+        <a href="#demo" class="inline-block bg-cyan-500 hover:bg-cyan-400 text-black font-semibold px-10 py-4 rounded-2xl text-lg transition">Tester la démo live →</a>
+      </div>
+      <div class="relative">
+        <img src="https://picsum.photos/id/1015/800/600" alt="OpenCV" class="rounded-3xl shadow-2xl border border-white/20">
+        <div class="absolute -bottom-6 -right-6 bg-black/80 glass p-6 rounded-3xl text-sm">
+          <i class="fa-solid fa-bolt text-cyan-400"></i> Version 4.13.0 • Mars 2026
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QU'EST-CE QUE OPENCV -->
+  <section class="py-24 bg-gray-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-4xl font-bold text-center mb-16">Qu’est-ce qu’OpenCV ?</h3>
+      <div class="grid md:grid-cols-3 gap-10 text-lg">
+        <div class="glass p-8 rounded-3xl border border-white/10">
+          <p><strong>Bibliothèque open source</strong> créée par Intel en 1999, aujourd’hui maintenue par la fondation OpenCV.</p>
+        </div>
+        <div class="glass p-8 rounded-3xl border border-white/10">
+          <p>Plus de <strong>2500 algorithmes</strong> optimisés pour le traitement d’images et vidéos en temps réel.</p>
+        </div>
+        <div class="glass p-8 rounded-3xl border border-white/10">
+          <p>Licence BSD • Gratuite • Fonctionne partout (web, mobile, embarqué).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section id="modules" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-4xl font-bold text-center mb-16">Modules principaux</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="glass p-8 rounded-3xl hover:scale-105 transition"><strong>Core</strong> – Matrices & opérations de base</div>
+        <div class="glass p-8 rounded-3xl hover:scale-105 transition"><strong>Imgproc</strong> – Filtres, contours, transformations</div>
+        <div class="glass p-8 rounded-3xl hover:scale-105 transition"><strong>DNN</strong> – Reconnaissance faciale & objets (YOLO)</div>
+        <div class="glass p-8 rounded-3xl hover:scale-105 transition"><strong>Video</strong> – Webcam & tracking en direct</div>
+        <div class="glass p-8 rounded-3xl hover:scale-105 transition"><strong>Objdetect</strong> – Visages, yeux, corps</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÉMO INTERACTIVE (le clou du spectacle) -->
+  <section id="demo" class="py-24 bg-gray-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-4xl font-bold text-center mb-12">Démo Live – Teste OpenCV.js maintenant</h3>
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <!-- Upload -->
+        <div class="glass p-10 rounded-3xl">
+          <p class="mb-6 text-lg">1. Choisis une image</p>
+          <input type="file" id="upload" accept="image/*" class="block w-full text-sm mb-8">
+          
+          <button onclick="applyGrayscale()" class="w-full mb-3 bg-cyan-600 hover:bg-cyan-500 py-4 rounded-2xl font-medium">Passer en gris</button>
+          <button onclick="applyCanny()" class="w-full bg-purple-600 hover:bg-purple-500 py-4 rounded-2xl font-medium">Détection de contours (Canny)</button>
+        </div>
+
+        <!-- Résultat -->
+        <div>
+          <div class="flex gap-6">
+            <div class="flex-1">
+              <p class="text-xs uppercase tracking-widest mb-2 text-gray-400">Original</p>
+              <canvas id="inputCanvas" class="w-full rounded-3xl border border-white/20"></canvas>
+            </div>
+            <div class="flex-1">
+              <p class="text-xs uppercase tracking-widest mb-2 text-gray-400">Résultat OpenCV</p>
+              <canvas id="outputCanvas" class="w-full rounded-3xl border border-cyan-400"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS & CONSEILS -->
+  <section id="applications" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-4xl font-bold text-center mb-16">Applications pour ton site</h3>
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center glass p-8 rounded-3xl">🔍 Détection visages en live</div>
+        <div class="text-center glass p-8 rounded-3xl">📸 Filtres photo intelligents</div>
+        <div class="text-center glass p-8 rounded-3xl">📊 Analyse d’images uploadées</div>
+        <div class="text-center glass p-8 rounded-3xl">🎥 Tracking vidéo WebSocket</div>
+      </div>
+      <p class="text-center mt-12 text-gray-400">Choisis OpenCV.js pour un prototype en 1 jour.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 text-center text-sm text-gray-500">
+     © 2026 OpenCV Vision | By yoshikawa225
+    </div>
+  </footer>
+
+  <script>
+    let cvReady = false;
+    let srcImg = null;
+
+    function onOpenCvReady() {
+      cvReady = true;
+      console.log("%c OpenCV.js 4.13.0 chargé !", "color:cyan; font-weight:bold");
+    }
+
+    document.getElementById('upload').addEventListener('change', (e) => {
+      if (!cvReady) return alert("OpenCV.js est en chargement...");
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.getElementById('inputCanvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          canvas.getContext('2d').drawImage(img, 0, 0);
+          
+          srcImg = cv.imread(canvas);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function applyGrayscale() {
+      if (!srcImg) return alert("Charge une image d'abord !");
+      let gray = new cv.Mat();
+      cv.cvtColor(srcImg, gray, cv.COLOR_RGBA2GRAY);
+      cv.imshow('outputCanvas', gray);
+      gray.delete();
+    }
+
+    function applyCanny() {
+      if (!srcImg) return alert("Charge une image d'abord !");
+      let gray = new cv.Mat();
+      let edges = new cv.Mat();
+      cv.cvtColor(srcImg, gray, cv.COLOR_RGBA2GRAY);
+      cv.Canny(gray, edges, 50, 150);
+      cv.imshow('outputCanvas', edges);
+      gray.delete(); edges.delete();
+    }
+  </script>
+</body>
+</html>
